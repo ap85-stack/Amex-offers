@@ -1,0 +1,14 @@
+{
+  "name": "amex-auto-activate-offers",
+  "version": "1.0.0",
+  "description": "Automatically activate all American Express card offers",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "setup": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "playwright": "^1.44.0"
+  }
+}
