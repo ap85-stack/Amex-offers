@@ -2,6 +2,7 @@
 
 const { chromium } = require('playwright');
 require('dotenv').config();
+const { logPurchase } = require('./tracker');
 
 // ─── TreasuryDirect URLs ───────────────────────────────────────────────────
 const LOGIN_URL    = 'https://www.treasurydirect.gov/RS/UN-Display.do';
@@ -279,6 +280,12 @@ async function main() {
       console.log('  Dry run complete. No purchase was made.');
     } else {
       console.log('  T-bill purchase order submitted successfully!');
+      // Log the purchase so it shows up in profit reports.
+      // The auction settles 1-2 business days later — run:
+      //   npm run report -- --settle <id> --price <price> --rate <rate>
+      const record = logPurchase({ term: config.term, faceValue: config.amount });
+      console.log(`  Recorded in ledger — id: ${record.id}`);
+      console.log('  Run `npm run report` to view your profit tracker.');
     }
     console.log('==============================================');
 
