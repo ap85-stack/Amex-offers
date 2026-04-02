@@ -5,6 +5,7 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
+    "buy-tbills": "node src/tbill-purchase.js",
     "setup": "npx playwright install chromium"
   },
   "dependencies": {
